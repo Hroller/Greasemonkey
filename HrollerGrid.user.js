@@ -8,8 +8,8 @@
 // @match        https://www.youtube.com/*
 // @run-at       document-end
 // @grant        none
-// @updateURL    https://githubusercontent.com
-// @downloadURL  https://githubusercontent.com
+// @updateURL    https://githubusercontent.com/Hroller/Greasemonkey/main/HrollerGrid.user.js
+// @downloadURL  https://githubusercontent.com/Hroller/Greasemonkey/main/HrollerGrid.user.js
 // ==/UserScript==
 
 (function() {
