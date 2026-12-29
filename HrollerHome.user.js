@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Home – Hide Shorts + Breaking News
 // @namespace    https://github.com/Hroller/Greasemonkey
-// @version      1.1
+// @version      1.2
 // @description  Home feed only. Hides Shorts and "Breaking news" sections, plus any single Shorts mixed in with regular videos.
 // @author       Hroller
 // @license      GPL-3.0
