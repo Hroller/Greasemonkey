@@ -17,8 +17,8 @@ A collection of lightweight userscripts to clean up YouTube's Home and Subscript
 ## How to Install
 
 1. Install a userscript manager extension for your browser:
-   * **Chrome, Edge, Brave:** [Tampermonkey](https://tampermonkey.net) or [Violentmonkey](https://github.io)
-   * **Firefox:** [Violentmonkey](https://github.io), [Tampermonkey](https://tampermonkey.net), or [Greasemonkey](https://mozilla.org)
+   * **Chrome, Edge, Brave:** [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/get-it/). If the scripts don't run, open the extension's **Details** page and turn on **Allow User Scripts**.
+   * **Firefox:** [Violentmonkey](https://violentmonkey.github.io/get-it/), [Tampermonkey](https://www.tampermonkey.net/), or [Greasemonkey](https://addons.mozilla.org/firefox/addon/greasemonkey/)
 2. Click one of the **Install** links above.
 3. Your userscript manager will automatically open an installation tab—click **Install** to confirm.
 
