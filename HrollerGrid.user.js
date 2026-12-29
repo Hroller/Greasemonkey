@@ -1,11 +1,15 @@
 // ==UserScript==
 // @name         YouTube Subscriptions – Clean Grid + Descriptions
-// @namespace    hroller-gridview
+// @namespace    https://github.com/Hroller/Greasemonkey
 // @version      1.0
 // @description  Subscriptions feed only. Keeps YouTube's normal grid, hides "Most relevant" and Shorts sections, adds short descriptions to the first 12 videos.
+// @author       Hroller
+// @license      GPL-3.0
 // @match        https://www.youtube.com/*
 // @run-at       document-end
 // @grant        none
+// @updateURL    https://githubusercontent.com
+// @downloadURL  https://githubusercontent.com
 // ==/UserScript==
 
 (function() {
