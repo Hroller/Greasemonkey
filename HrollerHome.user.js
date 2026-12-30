@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube Home – Hide Shorts + Breaking News
 // @namespace    https://github.com/Hroller/Greasemonkey
-// @version      1.2
-// @description  Home feed only. Hides Shorts and "Breaking news" sections, plus any single Shorts mixed in with regular videos.
+// @version      1.3
+// @description  Home feed only. Hides Shorts, "Breaking news" and "YouTube featured" promo sections (such as NFL Sunday Ticket), plus any single Shorts mixed in with regular videos.
 // @author       Hroller
 // @license      GPL-3.0
 // @match        https://www.youtube.com/*
@@ -19,6 +19,9 @@
     // Section headings to hide, lowercase. Add more here if you like, e.g. 'top news'.
     const HIDDEN_SECTIONS = ['shorts', 'breaking news'];
 
+    // Hide any section carrying YouTube's "YouTube featured" promo label, whatever it's advertising
+    const HIDE_FEATURED = true;
+
     // Hiding only applies while html.hroller-home is set, which is only on the Home page
     const style = document.createElement('style');
     style.id = 'hroller-home-style';
@@ -34,6 +37,14 @@
             .some(el => HIDDEN_SECTIONS.includes((el.textContent || '').trim().toLowerCase()));
     }
 
+    // Looks for the label in the section's header only, not in the video cards
+    function isFeatured(section) {
+        return Array.from(section.querySelectorAll('*')).some(el =>
+            el.childElementCount === 0 &&
+            (el.textContent || '').trim().toLowerCase() === 'youtube featured' &&
+            !el.closest('ytd-rich-item-renderer'));
+    }
+
     // True if it links to Shorts and to no regular videos
     function isOnlyShorts(el) {
         return !!el.querySelector('a[href^="/shorts/"]') && !el.querySelector('a[href^="/watch"]');
@@ -42,6 +53,7 @@
     function clean() {
         document.querySelectorAll('ytd-rich-section-renderer').forEach(section => {
             const hide = hasHiddenHeading(section) ||
+                (HIDE_FEATURED && isFeatured(section)) ||
                 !!section.querySelector('ytd-rich-shelf-renderer[is-shorts]') ||
                 isOnlyShorts(section);
             section.classList.toggle('hroller-home-hidden', hide);
