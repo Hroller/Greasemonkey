@@ -10,7 +10,7 @@ A collection of lightweight userscripts to clean up YouTube's Home and Subscript
 
 ### 2. HrollerHome (Home Feed)
 * **[Install HrollerHome](https://github.com/Hroller/Greasemonkey/raw/refs/heads/main/HrollerHome.user.js)**
-* **What it does:** Runs on the Home feed only. Hides Shorts and "Breaking news" shelves, as well as individual Shorts mixed in with regular videos.
+* **What it does:** Runs on the Home feed only. Hides Shorts, "Breaking news" and "YouTube featured" promo shelves (such as NFL Sunday Ticket), as well as individual Shorts mixed in with regular videos.
 
 ---
 
