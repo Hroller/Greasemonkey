@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube Home – Hide Shorts + Breaking News
 // @namespace    https://github.com/Hroller/Greasemonkey
-// @version      1.3
-// @description  Home feed only. Hides Shorts, "Breaking news" and "YouTube featured" promo sections (such as NFL Sunday Ticket), plus any single Shorts mixed in with regular videos.
+// @version      1.4
+// @description  Home feed only. Hides Shorts, "Breaking news" and "YouTube featured" promos (such as NFL Sunday Ticket), both whole sections and single videos mixed into the feed.
 // @author       Hroller
 // @license      GPL-3.0
 // @match        https://www.youtube.com/*
@@ -19,7 +19,7 @@
     // Section headings to hide, lowercase. Add more here if you like, e.g. 'top news'.
     const HIDDEN_SECTIONS = ['shorts', 'breaking news'];
 
-    // Hide any section carrying YouTube's "YouTube featured" promo label, whatever it's advertising
+    // Hide any section or single video carrying the "YouTube featured" promo label
     const HIDE_FEATURED = true;
 
     // Hiding only applies while html.hroller-home is set, which is only on the Home page
@@ -37,12 +37,16 @@
             .some(el => HIDDEN_SECTIONS.includes((el.textContent || '').trim().toLowerCase()));
     }
 
-    // Looks for the label in the section's header only, not in the video cards
-    function isFeatured(section) {
-        return Array.from(section.querySelectorAll('*')).some(el =>
-            el.childElementCount === 0 &&
-            (el.textContent || '').trim().toLowerCase() === 'youtube featured' &&
-            !el.closest('ytd-rich-item-renderer'));
+    function hasFeaturedLabel(el) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const text = walker.currentNode.nodeValue.replace(/\s+/g, ' ').trim().toLowerCase();
+            if (text !== 'youtube featured') continue;
+            // For a section, ignore labels that belong to a single video inside it
+            const card = walker.currentNode.parentElement.closest('ytd-rich-item-renderer');
+            if (!card || card === el) return true;
+        }
+        return false;
     }
 
     // True if it links to Shorts and to no regular videos
@@ -53,13 +57,14 @@
     function clean() {
         document.querySelectorAll('ytd-rich-section-renderer').forEach(section => {
             const hide = hasHiddenHeading(section) ||
-                (HIDE_FEATURED && isFeatured(section)) ||
+                (HIDE_FEATURED && hasFeaturedLabel(section)) ||
                 !!section.querySelector('ytd-rich-shelf-renderer[is-shorts]') ||
                 isOnlyShorts(section);
             section.classList.toggle('hroller-home-hidden', hide);
         });
         document.querySelectorAll('ytd-rich-item-renderer').forEach(item => {
-            item.classList.toggle('hroller-home-hidden', isOnlyShorts(item));
+            const hide = isOnlyShorts(item) || (HIDE_FEATURED && hasFeaturedLabel(item));
+            item.classList.toggle('hroller-home-hidden', hide);
         });
     }
 
